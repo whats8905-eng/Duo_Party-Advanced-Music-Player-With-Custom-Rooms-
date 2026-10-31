@@ -1,0 +1,312 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="DuoParty.MainPage"
+    BackgroundColor="#101915">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="22,28,22,24" Spacing="20">
+
+            <!-- App header -->
+            <Grid ColumnDefinitions="54,*" ColumnSpacing="12">
+                <Border x:Name="LogoBox"
+                        WidthRequest="52"
+                        HeightRequest="52"
+                        Padding="0"
+                        StrokeThickness="0"
+                        Background="#244336"
+                        VerticalOptions="Center">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="17" />
+                    </Border.StrokeShape>
+                    <Label x:Name="LogoMark"
+                           Text="♫"
+                           FontSize="29"
+                           TextColor="#B8F0D8"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+
+                <VerticalStackLayout Grid.Column="1"
+                                     VerticalOptions="Center"
+                                     Spacing="3">
+                    <Label x:Name="BrandName"
+                           Text="Neon Duo"
+                           FontSize="23"
+                           FontAttributes="Bold"
+                           TextColor="#F1F5F1" />
+                    <Label x:Name="Tagline"
+                           Text="Your little music space"
+                           FontSize="14"
+                           TextColor="#ACBDB5" />
+                </VerticalStackLayout>
+            </Grid>
+
+            <!-- Theme selector -->
+            <Border x:Name="ThemeCard"
+                    Padding="16"
+                    Background="#17251F"
+                    Stroke="#2C463A"
+                    StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="20" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="12">
+                    <Label x:Name="ThemeHeading"
+                           Text="Choose your vibe"
+                           FontSize="15"
+                           FontAttributes="Bold"
+                           TextColor="#F1F5F1" />
+
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="10">
+                        <Button x:Name="MintThemeButton"
+                                Grid.Column="0"
+                                Text="🌿 Mint Pulse"
+                                FontSize="13"
+                                CornerRadius="13"
+                                Padding="7,13"
+                                BackgroundColor="#29483A"
+                                TextColor="#C5F0DD"
+                                Clicked="OnMintThemeClicked" />
+
+                        <Button x:Name="RomanticThemeButton"
+                                Grid.Column="1"
+                                Text="🎀 Romantic"
+                                FontSize="13"
+                                CornerRadius="13"
+                                Padding="7,13"
+                                BackgroundColor="#2C2330"
+                                TextColor="#F2C0D8"
+                                Clicked="OnRomanticThemeClicked" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Welcome text -->
+            <VerticalStackLayout Spacing="8">
+                <Label x:Name="EyebrowLabel"
+                       Text="Made for your favourite person"
+                       FontSize="14"
+                       TextColor="#9ADFC2" />
+
+                <Label x:Name="HeroTitle"
+                       Text="Listen together."
+                       FontSize="32"
+                       FontAttributes="Bold"
+                       TextColor="#F1F5F1"
+                       LineBreakMode="WordWrap" />
+
+                <Label x:Name="HeroSubtitle"
+                       Text="Create a private room, share your code, and enjoy music together."
+                       FontSize="15"
+                       LineHeight="1.3"
+                       TextColor="#ACBDB5" />
+            </VerticalStackLayout>
+
+            <!-- Create or join room -->
+            <Border x:Name="RoomCard"
+                    Padding="19"
+                    Background="#17251F"
+                    Stroke="#2C463A"
+                    StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="24" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="13">
+                    <Label x:Name="CardTitle"
+                           Text="Start your duo room"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#F1F5F1" />
+
+                    <Label x:Name="CardSubtitle"
+                           Text="Generate a code for your friend, or enter a code they've shared with you."
+                           FontSize="14"
+                           LineHeight="1.25"
+                           TextColor="#ACBDB5" />
+
+                    <Button x:Name="GenerateButton"
+                            Text="＋  Generate a duo code"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            CornerRadius="15"
+                            Padding="14,15"
+                            BackgroundColor="#9ADFC2"
+                            TextColor="#12251D"
+                            Clicked="OnGenerateCodeClicked" />
+
+                    <!-- Generated code with a clipboard icon beside it -->
+                    <Grid x:Name="GeneratedCodeRow"
+                          IsVisible="False"
+                          ColumnDefinitions="*,48"
+                          RowDefinitions="Auto,Auto"
+                          ColumnSpacing="8"
+                          RowSpacing="5">
+                        <Label x:Name="DuoCodeLabel"
+                               Grid.Row="0"
+                               Grid.Column="0"
+                               Text=""
+                               FontSize="17"
+                               FontAttributes="Bold"
+                               HorizontalTextAlignment="Center"
+                               VerticalTextAlignment="Center"
+                               TextColor="#9ADFC2" />
+
+                        <Button x:Name="CopyCodeButton"
+                                Grid.Row="0"
+                                Grid.Column="1"
+                                Text="📋"
+                                FontSize="21"
+                                Padding="0"
+                                WidthRequest="46"
+                                HeightRequest="44"
+                                CornerRadius="14"
+                                BackgroundColor="#29483A"
+                                TextColor="#C5F0DD"
+                                SemanticProperties.Hint="Copy the generated room code"
+                                Clicked="OnCopyRoomCodeClicked" />
+
+                        <Label x:Name="GeneratedCodeHintLabel"
+                               Grid.Row="1"
+                               Grid.Column="0"
+                               Grid.ColumnSpan="2"
+                               Text="Share this code with your friend."
+                               FontSize="12"
+                               HorizontalTextAlignment="Center"
+                               TextColor="#ACBDB5" />
+                    </Grid>
+
+                    <Button x:Name="EnterGeneratedRoomButton"
+                            Text="Enter my room →"
+                            FontSize="15"
+                            CornerRadius="15"
+                            Padding="14,14"
+                            BackgroundColor="#9ADFC2"
+                            TextColor="#12251D"
+                            IsVisible="False"
+                            Clicked="OnEnterGeneratedRoomClicked" />
+
+                    <BoxView HeightRequest="1"
+                             Color="#34463C"
+                             Margin="0,3" />
+
+                    <Label x:Name="CodePrompt"
+                           Text="Already have a duo code?"
+                           FontSize="14"
+                           TextColor="#ACBDB5" />
+
+                    <Entry x:Name="JoinCodeEntry"
+                           Placeholder="Enter your friend's code"
+                           PlaceholderColor="#8F9F96"
+                           TextColor="#F1F5F1"
+                           BackgroundColor="#1E2E26"
+                           FontSize="15"
+                           HeightRequest="52"
+                           MaxLength="6"
+                           ClearButtonVisibility="WhileEditing" />
+
+                    <Button x:Name="JoinButton"
+                            Text="Join room"
+                            FontSize="15"
+                            CornerRadius="15"
+                            Padding="14,14"
+                            BackgroundColor="#1E2E26"
+                            TextColor="#F1F5F1"
+                            BorderColor="#9ADFC2"
+                            BorderWidth="1"
+                            Clicked="OnJoinClicked" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Request a song -->
+            <Border x:Name="RequestSongCard"
+                    Padding="19"
+                    Background="#17251F"
+                    Stroke="#2C463A"
+                    StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="24" />
+                </Border.StrokeShape>
+
+                <VerticalStackLayout Spacing="12">
+                    <Label x:Name="RequestSongHeading"
+                           Text="Request a song"
+                           FontSize="20"
+                           FontAttributes="Bold"
+                           TextColor="#F1F5F1" />
+
+                    <Label x:Name="RequestSongSubtitle"
+                           Text="Can't find a track in the library? Add its name to the request list."
+                           FontSize="14"
+                           LineHeight="1.25"
+                           TextColor="#ACBDB5" />
+
+                    <Entry x:Name="SongTitleEntry"
+                           Placeholder="Song name (required)"
+                           PlaceholderColor="#8F9F96"
+                           TextColor="#F1F5F1"
+                           BackgroundColor="#1E2E26"
+                           FontSize="15"
+                           HeightRequest="52"
+                           MaxLength="160"
+                           ReturnType="Next" />
+
+                    <Entry x:Name="SongArtistEntry"
+                           Placeholder="Artist name (optional)"
+                           PlaceholderColor="#8F9F96"
+                           TextColor="#F1F5F1"
+                           BackgroundColor="#1E2E26"
+                           FontSize="15"
+                           HeightRequest="52"
+                           MaxLength="120"
+                           ReturnType="Done" />
+
+                    <Button x:Name="RequestSongButton"
+                            Text="♫  Submit song request"
+                            FontSize="15"
+                            FontAttributes="Bold"
+                            CornerRadius="15"
+                            Padding="14,15"
+                            BackgroundColor="#9ADFC2"
+                            TextColor="#12251D"
+                            Clicked="OnRequestSongClicked" />
+
+                    <Label x:Name="RequestSongStatusLabel"
+                           Text=""
+                           IsVisible="False"
+                           FontSize="13"
+                           LineHeight="1.25"
+                           TextColor="#9ADFC2" />
+                </VerticalStackLayout>
+            </Border>
+
+            <!-- Solo and help options -->
+            <Button x:Name="ListenAloneButton"
+                    Text="♫  Listen alone"
+                    FontSize="15"
+                    CornerRadius="15"
+                    Padding="14,15"
+                    BackgroundColor="#1E2E26"
+                    TextColor="#F1F5F1"
+                    Clicked="OnListenAloneClicked" />
+
+            <Button x:Name="InfoButton"
+                    Text="ⓘ  How does this work?"
+                    FontSize="14"
+                    BackgroundColor="Transparent"
+                    TextColor="#ACBDB5"
+                    Clicked="OnInfoClicked" />
+
+            <Label x:Name="FooterLabel"
+                   Text="A little room for your shared soundtrack."
+                   FontSize="12"
+                   HorizontalTextAlignment="Center"
+                   TextColor="#84978C"
+                   Margin="0,0,0,4" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

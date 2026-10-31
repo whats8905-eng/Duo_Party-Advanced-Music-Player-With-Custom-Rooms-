@@ -1,0 +1,11 @@
+INSERT INTO public.music_tracks
+    (title, artist_name, album_name, storage_path, source, is_available)
+VALUES
+    (
+        'el control',
+        'Test Artist',
+        '',
+        'elcontrol.mp3',
+        'owner_upload',
+        true
+    );

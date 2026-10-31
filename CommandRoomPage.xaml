@@ -1,0 +1,479 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    x:Class="DuoParty.CommandRoomPage"
+    BackgroundColor="#101915">
+
+    <Grid x:Name="RootGrid">
+        <Grid.GestureRecognizers>
+            <TapGestureRecognizer Tapped="OnRootTapped" />
+        </Grid.GestureRecognizers>
+
+        <!-- Pink patterned wallpaper -->
+        <GraphicsView x:Name="WallpaperCanvas"
+                      IsVisible="False"
+                      InputTransparent="True" />
+
+        <!-- Falling stickers: behind messages and controls -->
+        <AbsoluteLayout x:Name="FallingLayer"
+                        IsVisible="False"
+                        InputTransparent="True" />
+
+        <!-- Command room -->
+        <Grid x:Name="RoomLayout"
+              BackgroundColor="Transparent"
+              Padding="16,14"
+              RowDefinitions="Auto,Auto,Auto,*,Auto"
+              RowSpacing="10">
+
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="42,*,Auto,Auto"
+                  ColumnSpacing="8">
+                <Button x:Name="RoomBackButton"
+                        Text="‹"
+                        FontSize="30"
+                        Padding="0"
+                        WidthRequest="42"
+                        HeightRequest="42"
+                        CornerRadius="14"
+                        BackgroundColor="#1E2E26"
+                        TextColor="#F1F5F1"
+                        Clicked="OnBackClicked" />
+
+                <VerticalStackLayout Grid.Column="1"
+                                     VerticalOptions="Center"
+                                     Spacing="3">
+                    <Label x:Name="RoomTitle"
+                           Text="Command Room"
+                           FontSize="19"
+                           FontAttributes="Bold"
+                           TextColor="#F1F5F1" />
+                    <Label x:Name="RoomCodeLabel"
+                           Text="LOCAL PREVIEW"
+                           FontSize="12"
+                           TextColor="#ACBDB5" />
+                </VerticalStackLayout>
+
+                <Border Grid.Column="2"
+                        x:Name="StatusBadge"
+                        Padding="8,7"
+                        Background="#1E2E26"
+                        StrokeThickness="0"
+                        VerticalOptions="Center">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="12" />
+                    </Border.StrokeShape>
+                    <Label x:Name="StatusLabel"
+                           Text="● DEMO"
+                           FontSize="10"
+                           TextColor="#9ADFC2" />
+                </Border>
+
+                <Button x:Name="CopyRoomCodeButton"
+                        Grid.Column="3"
+                        Text="Copy"
+                        FontSize="11"
+                        Padding="5,0"
+                        WidthRequest="54"
+                        HeightRequest="36"
+                        CornerRadius="11"
+                        BackgroundColor="#1E2E26"
+                        TextColor="#9ADFC2"
+                        VerticalOptions="Center"
+                        IsVisible="False"
+                        Clicked="OnCopyRoomCodeClicked" />
+            </Grid>
+
+            <!-- Compact music bar -->
+            <Border x:Name="MiniPlayerCard"
+                    Grid.Row="1"
+                    Padding="11"
+                    Background="#17251F"
+                    Stroke="#2C463A"
+                    StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="18" />
+                </Border.StrokeShape>
+                <Border.GestureRecognizers>
+                    <TapGestureRecognizer Tapped="OnMiniPlayerTapped" />
+                </Border.GestureRecognizers>
+
+                <Grid ColumnDefinitions="46,*,44"
+                      ColumnSpacing="10">
+                    <Border x:Name="MiniArtwork"
+                            WidthRequest="46"
+                            HeightRequest="46"
+                            Background="#29483A"
+                            StrokeThickness="0">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="12" />
+                        </Border.StrokeShape>
+                        <Label Text="♫"
+                               FontSize="27"
+                               TextColor="#C5F0DD"
+                               HorizontalOptions="Center"
+                               VerticalOptions="Center" />
+                    </Border>
+
+                    <VerticalStackLayout Grid.Column="1"
+                                         VerticalOptions="Center"
+                                         Spacing="3">
+                        <Label x:Name="MiniSongTitle"
+                               Text="Buddhu Sa Mann"
+                               FontSize="14"
+                               FontAttributes="Bold"
+                               TextColor="#F1F5F1"
+                               LineBreakMode="TailTruncation" />
+                        <Label x:Name="MiniSongSubtitle"
+                               Text="Tap to open music player"
+                               FontSize="12"
+                               TextColor="#ACBDB5" />
+                    </VerticalStackLayout>
+
+                    <Button x:Name="MiniPlayButton"
+                            Grid.Column="2"
+                            Text="Ⅱ"
+                            FontSize="18"
+                            Padding="0"
+                            WidthRequest="42"
+                            HeightRequest="42"
+                            CornerRadius="14"
+                            BackgroundColor="#29483A"
+                            TextColor="#C5F0DD"
+                            Clicked="OnTogglePlaybackClicked" />
+                </Grid>
+            </Border>
+
+            <!-- Small feature promo: stays visible while chatting -->
+            <Border x:Name="RequestSongPromoCard"
+                    Grid.Row="2"
+                    Padding="9,6"
+                    Background="#1A2C23"
+                    Stroke="#2C463A"
+                    StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="14" />
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="26,*,Auto"
+                      ColumnSpacing="7">
+                    <Label Text="♫"
+                           FontSize="22"
+                           TextColor="#9ADFC2"
+                           HorizontalTextAlignment="Center"
+                           VerticalTextAlignment="Center" />
+                    <VerticalStackLayout Grid.Column="1"
+                                         Spacing="1"
+                                         VerticalOptions="Center">
+                        <Label x:Name="RequestSongPromoTitle"
+                               Text="Got a song in mind?"
+                               FontSize="12"
+                               FontAttributes="Bold"
+                               TextColor="#F1F5F1" />
+                        <Label x:Name="RequestSongPromoSubtitle"
+                               Text="Tell us what you want to hear"
+                               FontSize="10"
+                               TextColor="#ACBDB5"
+                               LineBreakMode="TailTruncation" />
+                    </VerticalStackLayout>
+                    <Button x:Name="RequestSongPromoButton"
+                            Grid.Column="2"
+                            Text="Request a song"
+                            FontSize="11"
+                            Padding="8,0"
+                            HeightRequest="33"
+                            CornerRadius="11"
+                            BackgroundColor="#9ADFC2"
+                            TextColor="#12251D"
+                            VerticalOptions="Center"
+                            Clicked="OnRequestSongPromoClicked" />
+                </Grid>
+            </Border>
+
+            <!-- Chat -->
+            <ScrollView x:Name="MessagesScroll"
+                        Grid.Row="3"
+                        BackgroundColor="Transparent"
+                        VerticalScrollBarVisibility="Never">
+                <VerticalStackLayout x:Name="MessagesStack"
+                                     Padding="2,12"
+                                     Spacing="12" />
+            </ScrollView>
+
+            <!-- Messages and slash commands use the same input -->
+            <VerticalStackLayout Grid.Row="4"
+                                 Spacing="8">
+                <Border x:Name="ComposerBorder"
+                        Padding="7"
+                        Background="#17251F"
+                        Stroke="#2C463A"
+                        StrokeThickness="1">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="19" />
+                    </Border.StrokeShape>
+
+                    <Grid ColumnDefinitions="*,48"
+                          ColumnSpacing="6">
+                        <Entry x:Name="MessageEntry"
+                               Placeholder="Message or type /command..."
+                               PlaceholderColor="#ACBDB5"
+                               TextColor="#F1F5F1"
+                               FontSize="15"
+                               BackgroundColor="Transparent"
+                               ReturnType="Send"
+                               Completed="OnMessageCompleted" />
+                        <Button x:Name="SendButton"
+                                Grid.Column="1"
+                                Text="↑"
+                                FontSize="23"
+                                Padding="0"
+                                WidthRequest="44"
+                                HeightRequest="44"
+                                CornerRadius="15"
+                                BackgroundColor="#9ADFC2"
+                                TextColor="#12251D"
+                                Clicked="OnSendClicked" />
+                    </Grid>
+                </Border>
+
+                <Label x:Name="ComposerHint"
+                       Text="Chat normally, or type /help to see commands."
+                       FontSize="11"
+                       HorizontalTextAlignment="Center"
+                       TextColor="#ACBDB5" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Full music player; wallpaper remains visible behind it -->
+        <Grid x:Name="FullPlayerLayout"
+              IsVisible="False"
+              BackgroundColor="Transparent"
+              Padding="20,16"
+              RowDefinitions="Auto,Auto,*,Auto"
+              RowSpacing="10">
+
+            <Grid Grid.Row="0"
+                  ColumnDefinitions="44,*,44">
+                <Button x:Name="FullPlayerBackButton"
+                        Text="⌄"
+                        FontSize="25"
+                        Padding="0"
+                        WidthRequest="42"
+                        HeightRequest="42"
+                        CornerRadius="14"
+                        BackgroundColor="#1E2E26"
+                        TextColor="#F1F5F1"
+                        Clicked="OnFullPlayerBackClicked" />
+                <Label Grid.Column="1"
+                       Text="NOW PLAYING"
+                       FontSize="12"
+                       FontAttributes="Bold"
+                       TextColor="#ACBDB5"
+                       HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center" />
+                <Button x:Name="BrowseLibraryButton"
+                        Grid.Column="2"
+                        Text="Library"
+                        FontSize="11"
+                        Padding="9,0"
+                        HeightRequest="36"
+                        CornerRadius="12"
+                        BackgroundColor="#1E2E26"
+                        TextColor="#9ADFC2"
+                        VerticalOptions="Center"
+                        Clicked="OnBrowseLibraryClicked" />
+            </Grid>
+
+            <!-- Same low-key reminder while the full player is open -->
+            <Border x:Name="FullPlayerRequestSongPromoCard"
+                    Grid.Row="1"
+                    Padding="9,5"
+                    Background="#1A2C23"
+                    Stroke="#2C463A"
+                    StrokeThickness="1">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="13" />
+                </Border.StrokeShape>
+                <Grid ColumnDefinitions="*,Auto"
+                      ColumnSpacing="8">
+                    <Label x:Name="FullPlayerRequestSongPromoText"
+                           Text="Missing a track? Request it!"
+                           FontSize="12"
+                           TextColor="#F1F5F1"
+                           VerticalTextAlignment="Center"
+                           LineBreakMode="TailTruncation" />
+                    <Button x:Name="FullPlayerRequestSongPromoButton"
+                            Grid.Column="1"
+                            Text="Request"
+                            FontSize="11"
+                            Padding="9,0"
+                            HeightRequest="32"
+                            CornerRadius="11"
+                            BackgroundColor="#9ADFC2"
+                            TextColor="#12251D"
+                            Clicked="OnRequestSongPromoClicked" />
+                </Grid>
+            </Border>
+
+            <VerticalStackLayout Grid.Row="2"
+                                 Spacing="17"
+                                 VerticalOptions="Center">
+                <Border x:Name="FullArtworkBox"
+                        WidthRequest="245"
+                        HeightRequest="245"
+                        MaximumWidthRequest="280"
+                        HorizontalOptions="Center"
+                        Background="#29483A"
+                        StrokeThickness="0">
+                    <Border.StrokeShape>
+                        <RoundRectangle CornerRadius="28" />
+                    </Border.StrokeShape>
+                    <Label x:Name="FullArtworkLabel"
+                           Text="♫"
+                           FontSize="100"
+                           TextColor="#C5F0DD"
+                           HorizontalOptions="Center"
+                           VerticalOptions="Center" />
+                </Border>
+
+                <Label x:Name="FullSongTitle"
+                       Text="Buddhu Sa Mann"
+                       FontSize="25"
+                       FontAttributes="Bold"
+                       TextColor="#F1F5F1"
+                       HorizontalTextAlignment="Center"
+                       LineBreakMode="WordWrap" />
+                <Label x:Name="FullArtistLabel"
+                       Text="Browse your uploaded tracks"
+                       FontSize="13"
+                       TextColor="#ACBDB5"
+                       HorizontalTextAlignment="Center" />
+                <Button Text="Browse song library"
+                        FontSize="12"
+                        Padding="16,7"
+                        HeightRequest="36"
+                        CornerRadius="14"
+                        BackgroundColor="#1E2E26"
+                        TextColor="#9ADFC2"
+                        HorizontalOptions="Center"
+                        Clicked="OnBrowseLibraryClicked" />
+                <ProgressBar x:Name="FullProgressBar"
+                             Progress="0.32"
+                             ProgressColor="#9ADFC2"
+                             BackgroundColor="#34463C" />
+
+                <Grid ColumnDefinitions="*,*">
+                    <Label x:Name="ElapsedLabel"
+                           Text="1:12"
+                           FontSize="11"
+                           TextColor="#ACBDB5" />
+                    <Label x:Name="DurationLabel"
+                           Grid.Column="1"
+                           Text="3:24"
+                           FontSize="11"
+                           TextColor="#ACBDB5"
+                           HorizontalTextAlignment="End" />
+                </Grid>
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Row="3"
+                                 Spacing="10">
+                <Grid ColumnDefinitions="*,*,*"
+                      ColumnSpacing="18"
+                      HorizontalOptions="Center">
+                    <Button Grid.Column="0"
+                            Text="|◀"
+                            FontSize="23"
+                            BackgroundColor="Transparent"
+                            TextColor="#F1F5F1"
+                            Clicked="OnPreviousClicked" />
+                    <Button Grid.Column="1"
+                            x:Name="FullPlayButton"
+                            Text="Ⅱ"
+                            FontSize="25"
+                            WidthRequest="64"
+                            HeightRequest="64"
+                            CornerRadius="32"
+                            BackgroundColor="#9ADFC2"
+                            TextColor="#12251D"
+                            Clicked="OnTogglePlaybackClicked" />
+                    <Button Grid.Column="2"
+                            Text="▶|"
+                            FontSize="23"
+                            BackgroundColor="Transparent"
+                            TextColor="#F1F5F1"
+                            Clicked="OnNextClicked" />
+                </Grid>
+                <Label x:Name="PlayerHint"
+                       Text="Choose a track from your UK PAPA library"
+                       FontSize="11"
+                       TextColor="#ACBDB5"
+                       HorizontalTextAlignment="Center" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <!-- Uploaded song catalogue. This overlays chat/player without navigating away. -->
+        <Grid x:Name="LibraryPanel"
+              IsVisible="False"
+              BackgroundColor="#101915"
+              Padding="16,14"
+              RowDefinitions="Auto,Auto,Auto,*"
+              RowSpacing="12">
+            <Grid Grid.Row="0" ColumnDefinitions="44,*,44" ColumnSpacing="8">
+                <Button x:Name="LibraryBackButton"
+                        Text="‹" FontSize="28" Padding="0"
+                        WidthRequest="42" HeightRequest="42" CornerRadius="14"
+                        BackgroundColor="#1E2E26" TextColor="#F1F5F1"
+                        Clicked="OnLibraryBackClicked" />
+                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                    <Label x:Name="LibraryTitleLabel" Text="Your music library"
+                           FontSize="19" FontAttributes="Bold" TextColor="#F1F5F1" />
+                    <Label Text="Songs uploaded to UK PAPA's library"
+                           FontSize="11" TextColor="#ACBDB5" />
+                </VerticalStackLayout>
+                <Button x:Name="RefreshLibraryButton" Grid.Column="2"
+                        Text="↻" FontSize="23" Padding="0"
+                        WidthRequest="42" HeightRequest="42" CornerRadius="14"
+                        BackgroundColor="#1E2E26" TextColor="#9ADFC2"
+                        Clicked="OnRefreshLibraryClicked" />
+            </Grid>
+
+            <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                <Entry x:Name="LibrarySearchEntry"
+                       Placeholder="Search title or artist..."
+                       PlaceholderColor="#ACBDB5" TextColor="#F1F5F1"
+                       FontSize="14" BackgroundColor="#17251F"
+                       ReturnType="Search" TextChanged="OnLibrarySearchTextChanged"
+                       Completed="OnLibrarySearchCompleted" />
+                <Button Grid.Column="1" Text="Search" FontSize="12"
+                        Padding="12,0" HeightRequest="44" CornerRadius="13"
+                        BackgroundColor="#9ADFC2" TextColor="#12251D"
+                        Clicked="OnLibrarySearchCompleted" />
+            </Grid>
+
+            <Label x:Name="LibraryStatusLabel" Grid.Row="2"
+                   Text="Loading your music library..." FontSize="12"
+                   TextColor="#ACBDB5" />
+
+            <CollectionView x:Name="TrackCollection" Grid.Row="3"
+                            SelectionMode="Single"
+                            SelectionChanged="OnTrackSelected"
+                            ItemsLayout="VerticalList"
+                            BackgroundColor="Transparent">
+                <CollectionView.EmptyView>
+                    <VerticalStackLayout Padding="18" Spacing="8" VerticalOptions="Center">
+                        <Label Text="No matching songs" FontSize="17" FontAttributes="Bold"
+                               HorizontalTextAlignment="Center" TextColor="#F1F5F1" />
+                        <Label Text="Upload an audio file to Supabase Storage, then add its details to music_tracks."
+                               FontSize="12" HorizontalTextAlignment="Center"
+                               TextColor="#ACBDB5" />
+                    </VerticalStackLayout>
+                </CollectionView.EmptyView>
+            </CollectionView>
+        </Grid>
+
+        <!-- Tap reactions are rendered in front but never intercept input -->
+        <AbsoluteLayout x:Name="TapEffectsLayer"
+                        InputTransparent="True" />
+    </Grid>
+</ContentPage>
